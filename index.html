@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>小猪缩图 · 本地图片转换</title>
+  <meta name="description" content="在浏览器里批量缩图、转换格式和添加透明圆角。图片只在你的设备上处理。">
+  <link rel="icon" href="./pig.png"><link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+<header><div class="bar"><div class="brand"><img src="./pig.png" alt="">小猪缩图</div><div class="privacy"><span aria-hidden="true">✓</span> 图片仅在本机处理</div></div></header>
+<main>
+  <h1>图片转换</h1>
+  <div class="workspace">
+    <section class="card files">
+      <div class="section-head"><h2>待处理图片</h2><button id="clear" class="text" disabled>清空</button></div>
+      <div class="drop" id="drop">
+        <img class="mascot" src="./pig.png" alt="">
+        <strong>把图片拖到这里</strong>
+        <p>支持 JPG、PNG、WebP</p>
+        <div class="actions"><button id="choose">选择图片</button><button id="folder">选择文件夹</button></div>
+      </div>
+      <div id="viewer" hidden>
+        <div class="checker"><canvas id="previewCanvas" aria-label="输出效果预览"></canvas></div>
+        <div class="pager"><button id="prev" aria-label="上一张">上一张</button><span id="caption"></span><button id="next" aria-label="下一张">下一张</button></div>
+      </div>
+      <div class="file-foot"><span id="count">待转换 0 张</span><button class="text" id="preview" disabled>圆角预览</button></div>
+      <input id="input" type="file" multiple accept=".jpg,.jpeg,.png,.webp" hidden>
+      <input id="directory" type="file" multiple webkitdirectory hidden>
+    </section>
+    <section class="card settings">
+      <h2>输出设置</h2>
+      <div class="setting-label"><span>输出尺寸</span><label class="check"><input id="original" type="checkbox">保持原尺寸</label></div>
+      <div class="dimensions"><label>宽<input type="number" id="width" value="80" min="1" max="16383"></label><span>×</span><label>高<input type="number" id="height" value="80" min="1" max="16383"></label><span>px</span></div>
+      <div class="row"><label>圆角 R <small>（像素）</small><input id="radius" type="number" value="0" min="0" step="any"></label><label>输出格式<select id="format"><option value="">跟随原图</option><option value="png">PNG</option><option value="jpg">JPG</option><option value="webp">WebP</option></select></label></div>
+      <div id="saveField" hidden><label>保存方式<select id="saveMode"><option value="download">下载到设备</option><option value="directory">指定输出文件夹</option></select></label></div>
+      <p id="hint" class="hint">单张直接下载，多张打包为 ZIP。</p>
+      <p id="warning" role="alert" hidden></p>
+      <button class="primary" id="convert" disabled>开始转换</button>
+    </section>
+  </div>
+  <div id="result" role="status" aria-live="polite"></div>
+  <a id="download" hidden>再次下载</a>
+</main></body></html>
